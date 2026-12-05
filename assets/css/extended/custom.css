@@ -1,0 +1,213 @@
+/*
+ * Blend: editorial reading (serif body, narrow measure) + technical structure
+ * (sans UI/headings, callouts for the explainer sections).
+ * PaperMod concatenates assets/css/extended/*.css after its own CSS.
+ * System font stacks only: no web-font requests.
+ */
+
+:root {
+  --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --main-width: 680px;   /* ~68ch at 19px serif */
+  --radius: 6px;
+
+  --theme: #fbfaf7;
+  --entry: #ffffff;
+  --primary: #1b1b1b;
+  --secondary: #5d5d5d;
+  --tertiary: #dedad2;
+  --content: #222222;
+  --code-bg: #f1eee8;
+  --border: #e7e3da;
+
+  --accent: #b83a0e;
+  --callout-bg: #f4efe6;
+  --quote: #3a3a3a;
+}
+
+:root[data-theme="dark"] {
+  --theme: #161719;
+  --entry: #1f2023;
+  --primary: #ebe9e5;
+  --secondary: #a3a19c;
+  --tertiary: #3a3b3e;
+  --content: #d6d4cf;
+  --code-bg: #2a2b2f;
+  --border: #2e2f33;
+
+  --accent: #f08a5d;
+  --callout-bg: #232220;
+  --quote: #e2dfd9;
+}
+
+/* ---- type ---- */
+body {
+  font-family: var(--font-sans);
+}
+
+.post-content,
+.post-description,
+.entry-content,
+.home-info .entry-content {
+  font-family: var(--font-serif);
+}
+
+.post-content {
+  font-size: 19px;
+  line-height: 1.68;
+  font-kerning: normal;
+  hanging-punctuation: first;
+}
+
+.post-content code,
+.post-content pre {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+.post-title,
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.entry-header h2,
+.first-entry .entry-header h1 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
+.post-title {
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+/* standfirst / deck: front-matter summary (see layouts/single.html) */
+.post-description {
+  margin-top: 14px;
+  font-size: 21px;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--secondary);
+}
+
+.post-meta,
+.breadcrumbs,
+.entry-footer,
+.toc,
+.post-tags,
+.paginav {
+  font-family: var(--font-sans);
+}
+
+a:hover,
+.post-content a:not(.anchor):hover {
+  color: var(--accent);
+}
+
+.post-content a:not(.anchor) {
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* ---- section headings: sans, small, ruled ---- */
+.post-content h2 {
+  margin: 48px 0 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.post-content h3 {
+  margin: 32px 0 12px;
+  font-size: 21px;
+}
+
+/* ---- "What you heard": the claim, as a pull quote ---- */
+.post-content blockquote {
+  margin: 1.25rem 0;
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  border-inline-start: 3px solid var(--accent);
+  color: var(--quote);
+}
+
+.post-content h2#what-you-heard + blockquote {
+  font-size: 1.18em;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ---- "Questions to ask": callout, numbered ---- */
+.post-content h2#questions-to-ask + ul,
+.post-content h2#questions-to-ask + ol {
+  list-style: none;
+  counter-reset: q;
+  padding: 18px 22px 18px 22px;
+  background: var(--callout-bg);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.post-content h2#questions-to-ask + ul > li,
+.post-content h2#questions-to-ask + ol > li {
+  counter-increment: q;
+  position: relative;
+  padding-inline-start: 2.1em;
+  margin-top: 0.55rem;
+}
+
+.post-content h2#questions-to-ask + ul > li:first-child,
+.post-content h2#questions-to-ask + ol > li:first-child {
+  margin-top: 0;
+}
+
+.post-content h2#questions-to-ask + ul > li::before,
+.post-content h2#questions-to-ask + ol > li::before {
+  content: "Q" counter(q);
+  position: absolute;
+  inset-inline-start: 0;
+  font-weight: 700;
+  font-size: 0.82em;
+  line-height: 1.85;
+  color: var(--accent);
+}
+
+/* ---- list pages ---- */
+.home-info .entry-content {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.post-entry {
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.post-entry:hover {
+  border-color: var(--accent);
+}
+
+.entry-content {
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.entry-header h2 {
+  font-size: 22px;
+}
+
+.post-tags a {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
