@@ -1,0 +1,7 @@
+<article class="tg-post">
+  {{- partial "ls-meta.html" . }}
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  {{- with or .Description .Params.summary (.Summary | plainify | truncate 180) }}
+  <p>{{ . | plainify }}</p>
+  {{- end }}
+</article>

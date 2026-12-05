@@ -1,0 +1,15 @@
+<script>
+{ /* Adds "copy" to code windows. Shell prompts ($) and output lines are left out of what's copied. */
+  for (const fig of document.querySelectorAll('.tg-code')) {
+    const btn = fig.querySelector('.tg-copy'); const pre = fig.querySelector('pre');
+    if (!btn || !pre || !navigator.clipboard) continue;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const c = pre.cloneNode(true);
+      c.querySelectorAll('.tg-ps1, .tg-out, .gp, .go, .lnt').forEach(n => n.remove());
+      const text = c.textContent.split('\n').map(l => l.replace(/\s+$/, '')).filter((l, i, a) => l || (i > 0 && a[i - 1])).join('\n').trim();
+      navigator.clipboard.writeText(text).then(() => { btn.textContent = 'copied'; setTimeout(() => { btn.textContent = 'copy'; }, 1400); }, () => {});
+    });
+  }
+}
+</script>

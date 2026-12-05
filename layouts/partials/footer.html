@@ -1,0 +1,6 @@
+<footer class="tg-footer">
+  <div class="tg-wrap">
+    <span><span class="tg-ps">$</span> echo "© {{ now.Year }} {{ site.Params.author | default site.Title }}"</span>
+    <span>{{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">rss</a> · {{ end }}built with <a href="https://gohugo.io/">hugo</a></span>
+  </div>
+</footer>

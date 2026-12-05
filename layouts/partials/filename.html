@@ -1,0 +1,1 @@
+{{- with .File }}{{ .ContentBaseName }}.md{{ else }}{{ .Title | urlize }}.md{{ end -}}

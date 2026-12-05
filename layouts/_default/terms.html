@@ -1,0 +1,13 @@
+{{- define "main" }}
+<div class="tg-wrap">
+  <header class="tg-list-head">
+    <p class="tg-cmd"><span class="tg-ps">$</span> ls {{ .Data.Plural }}/</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <ul class="tg-terms">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a class="tg-tag" href="{{ .Page.RelPermalink }}">{{ .Page.Title | lower }}</a><span class="tg-count">({{ .Count }})</span></li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}

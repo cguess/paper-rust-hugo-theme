@@ -1,0 +1,24 @@
+{{- define "main" }}
+<div class="tg-wrap">
+  {{- with site.Params.intro }}
+  <section class="tg-intro">
+    {{- with .title }}<h1>{{ . }}</h1>{{ end }}
+    {{- with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+  </section>
+  {{- else }}
+  <div style="height:40px"></div>
+  {{- end }}
+  {{- $sections := site.Params.mainSections | default (slice "posts") }}
+  {{- $pages := where site.RegularPages "Section" "in" $sections }}
+  {{- $pag := .Paginate $pages.ByDate.Reverse }}
+  <p class="tg-cmd"><span class="tg-ps">$</span> ls -lt {{ index $sections 0 }}/</p>
+  {{- with $pag.Pages }}
+  <div class="tg-posts">
+    {{- range . }}{{ partial "post-row.html" . }}{{ end }}
+  </div>
+  {{- else }}
+  <p class="tg-empty">total 0</p>
+  {{- end }}
+  {{- partial "pager.html" $pag }}
+</div>
+{{- end }}

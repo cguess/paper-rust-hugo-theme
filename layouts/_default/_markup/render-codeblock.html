@@ -1,0 +1,19 @@
+{{- $lang := .Type | default "text" -}}
+{{- $shell := in (slice "console" "shell-session" "terminal" "prompt") $lang -}}
+{{- $title := .Attributes.title | default (cond $shell "zsh" $lang) -}}
+<figure class="tg-code">
+  <div class="tg-code-bar"><span><span class="tg-dots" aria-hidden="true"><i></i><i></i><i></i></span>{{ $title }}</span><button class="tg-copy" type="button" hidden>copy</button></div>
+  {{- if $shell }}
+  {{- $lines := slice }}
+  {{- range split (strings.TrimRight "\n" .Inner) "\n" }}
+    {{- if hasPrefix . "$ " }}{{ $lines = $lines | append (printf "<span class=\"tg-ps1\">$ </span>%s" (substr . 2 | htmlEscape)) }}
+    {{- else if eq . "$" }}{{ $lines = $lines | append "<span class=\"tg-ps1\">$</span>" }}
+    {{- else if hasPrefix . "#" }}{{ $lines = $lines | append (printf "<span class=\"tg-cm\">%s</span>" (htmlEscape .)) }}
+    {{- else }}{{ $lines = $lines | append (printf "<span class=\"tg-out\">%s</span>" (htmlEscape .)) }}
+    {{- end }}
+  {{- end }}
+  <pre><code>{{ delimit $lines "\n" | safeHTML }}</code></pre>
+  {{- else }}
+  {{ transform.Highlight (strings.TrimRight "\n" .Inner) $lang (merge (dict "noClasses" false) .Options) }}
+  {{- end }}
+</figure>

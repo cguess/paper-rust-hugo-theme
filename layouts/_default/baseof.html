@@ -1,0 +1,18 @@
+{{- $scheme := site.Params.scheme | default "rust" -}}
+{{- if not (in (slice "rust" "ansi") $scheme) }}{{ warnf "tryandguess: unknown scheme %q, using rust" $scheme }}{{ $scheme = "rust" }}{{ end -}}
+{{- $mode := site.Params.mode | default "light" -}}
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}" data-scheme="{{ $scheme }}" data-mode="{{ $mode }}">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body>
+  <a class="tg-skip" href="#main">skip to content</a>
+  {{- partial "header.html" . }}
+  <main id="main">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{- partial "footer.html" . }}
+  {{- if site.Params.copyButtons }}{{ partial "copy-script.html" . }}{{ end }}
+</body>
+</html>

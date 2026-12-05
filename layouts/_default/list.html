@@ -1,0 +1,23 @@
+{{- define "main" }}
+<div class="tg-wrap">
+  <header class="tg-list-head">
+    {{- if eq .Kind "term" }}
+    <p class="tg-cmd"><span class="tg-ps">$</span> grep -l -- "--{{ .Title | lower }}" {{ (index (site.Params.mainSections | default (slice "posts")) 0) }}/*</p>
+    <h1>{{ .Title }}</h1>
+    {{- else }}
+    <p class="tg-cmd"><span class="tg-ps">$</span> ls -lt {{ .Section | default "." }}/</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Content }}<div class="tg-prose">{{ . }}</div>{{ end }}
+    {{- end }}
+  </header>
+  {{- $pag := .Paginate .Pages.ByDate.Reverse }}
+  {{- with $pag.Pages }}
+  <div class="tg-posts">
+    {{- range . }}{{ if .IsPage }}{{ partial "post-row.html" . }}{{ end }}{{ end }}
+  </div>
+  {{- else }}
+  <p class="tg-empty">total 0</p>
+  {{- end }}
+  {{- partial "pager.html" $pag }}
+</div>
+{{- end }}

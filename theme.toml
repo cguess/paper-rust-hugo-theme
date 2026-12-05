@@ -1,0 +1,6 @@
+name = "Try and Guess"
+license = "MIT"
+description = "A command-line flavored Hugo theme for plain-language tech explainers: shell-prompt header, ls -l post list, terminal code windows, a 'What you heard' pull quote and a numbered 'Questions to ask' box. Two color schemes: rust and ansi (green, blue, magenta)."
+min_version = "0.140.0"
+tags = ["blog", "minimal", "terminal", "light", "dark", "explainer"]
+features = ["two color schemes", "light/dark/auto", "no web fonts", "github-style alerts as callouts"]

@@ -1,0 +1,53 @@
+{{- define "main" }}
+<article class="tg-wrap">
+  <header class="tg-ph">
+    {{- if .Section }}
+    <p class="tg-crumb"><a href="{{ .CurrentSection.RelPermalink }}">~/{{ .Section }}</a> / {{ partial "filename.html" . }}</p>
+    {{- end }}
+    <h1 class="tg-title">{{ .Title }}</h1>
+    {{- with or .Description .Params.summary }}
+    <p class="tg-deck">{{ . | plainify }}</p>
+    {{- end }}
+    {{- if and .IsPage (ne .Params.hideMeta true) (ne .Section "") }}
+    <div class="tg-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <span>{{ .ReadingTime }} min read</span>
+      {{- with or .Params.author site.Params.author }}<span>{{ . }}</span>{{ end }}
+      {{- if .Draft }}<span class="tg-draft">draft</span>{{ end }}
+    </div>
+    {{- end }}
+    {{- with .Params.tldr }}
+    <aside class="tg-callout tg-tldr" aria-label="Summary">
+      <span class="tg-callout-label">TL;DR(1)</span>
+      <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+    </aside>
+    {{- end }}
+  </header>
+  <div class="tg-prose">
+    {{ .Content }}
+  </div>
+  {{- $tags := .GetTerms "tags" }}
+  {{- $subscribe := site.Params.subscribe | default dict }}
+  {{- if or $tags (ne $subscribe.hide true) }}
+  <footer class="tg-pfoot">
+    <ul class="tg-tags">
+      {{- range $tags }}<li><a class="tg-tag" href="{{ .RelPermalink }}">{{ .LinkTitle | lower }}</a></li>{{ end }}
+    </ul>
+    {{- if ne $subscribe.hide true }}
+    {{- $url := $subscribe.url }}
+    {{- if not $url }}{{ with site.Home.OutputFormats.Get "rss" }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+    {{- with $url }}<a class="tg-btn tg-btn-primary" href="{{ . }}">{{ $subscribe.label | default "subscribe ↵" }}</a>{{ end }}
+    {{- end }}
+  </footer>
+  {{- end }}
+  {{- if and .IsPage .Section }}
+  {{- $prev := .PrevInSection }}{{ $next := .NextInSection }}
+  {{- if or $prev $next }}
+  <nav class="tg-postnav" aria-label="More posts">
+    {{- with $next }}<a href="{{ .RelPermalink }}">cd ../newer<b>{{ .Title }}</b></a>{{ end }}
+    {{- with $prev }}<a class="tg-next" href="{{ .RelPermalink }}">cd ../older<b>{{ .Title }}</b></a>{{ end }}
+  </nav>
+  {{- end }}
+  {{- end }}
+</article>
+{{- end }}

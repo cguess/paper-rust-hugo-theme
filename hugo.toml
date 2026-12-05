@@ -1,0 +1,13 @@
+# Theme defaults. Anything set in your site's hugo.toml wins.
+[params]
+  scheme = "rust"        # "rust" or "ansi" (green prompt, blue links, magenta labels)
+  mode = "light"         # "light", "dark" or "auto" (follows the reader's system)
+  copyButtons = true     # tiny script that adds "copy" to code windows; false = zero JavaScript
+  [params.prompt]
+    user = "guess"
+    host = "tryandguess"
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.highlight]
+  noClasses = false

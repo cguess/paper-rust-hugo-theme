@@ -1,0 +1,36 @@
+baseURL = 'https://example.com/'
+languageCode = 'en-us'
+title = 'Try and Guess'
+theme = 'tryandguess'
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = 'Christopher Guess'
+  description = 'Plain-language explainers on AI, data and security for reporters and editors.'
+  mainSections = ['posts']
+  scheme = 'rust'          # or 'ansi'
+  mode = 'light'           # 'light', 'dark' or 'auto'
+  [params.prompt]
+    user = 'guess'
+    host = 'tryandguess'
+  [params.intro]
+    title = 'Tech, explained for the people who have to write about it.'
+    text = 'Plain-language explainers on AI, data and security for reporters and editors, from Christopher Guess.'
+
+[[menu.main]]
+  name = 'Blog'
+  url = '/posts/'
+  weight = 10
+[[menu.main]]
+  name = 'Tags'
+  url = '/tags/'
+  weight = 20
+[[menu.main]]
+  name = 'RSS'
+  url = '/index.xml'
+  weight = 30
+
+[taxonomies]
+  tag = 'tags'

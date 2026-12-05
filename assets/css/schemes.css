@@ -1,0 +1,67 @@
+/* Try and Guess: color schemes.
+   Each scheme sets the same tokens. Three accent roles:
+     --prompt  the $ prompt, block cursor, shell prompts in code, primary button
+     --link    link underlines and hovers, the file name in ls -l lines, card hover
+     --label   section labels (h2), Q numbers, the pull-quote edge, tags, "heads up"
+   In "rust" all three are the one rust accent. In "ansi" they are green, blue and magenta,
+   like a terminal's colors 2, 4 and 5. Every text color reaches 4.5:1 on every surface. */
+
+:root,
+[data-scheme="rust"] {
+  --paper: #fbfaf7; --paper-raised: #ffffff; --paper-sunken: #f1eee8; --callout: #f4efe6;
+  --line: #e7e3da; --line-strong: #dedad2;
+  --ink: #1b1b1b; --ink-body: #222222; --ink-muted: #5d5d5d; --quote: #3a3a3a;
+  --prompt: #b83a0e; --link: #b83a0e; --label: #b83a0e;
+  --prompt-soft: #f6e3da; --label-soft: #f6e3da; --on-prompt: #ffffff;
+  /* code highlighting */
+  --hl-keyword: #b83a0e; --hl-string: #2f6b3a; --hl-number: #8a5a00; --hl-func: #1b1b1b;
+}
+[data-scheme="ansi"] {
+  --paper: #f8f9f6; --paper-raised: #ffffff; --paper-sunken: #ecefe9; --callout: #eff3ee;
+  --line: #dfe4dc; --line-strong: #d2d8cf;
+  --ink: #151a19; --ink-body: #1f2524; --ink-muted: #586160; --quote: #333a39;
+  --prompt: #17794a; --link: #1d5fc4; --label: #b4237c;
+  --prompt-soft: #dff1e6; --label-soft: #f8e1ef; --on-prompt: #ffffff;
+  --hl-keyword: #b4237c; --hl-string: #17794a; --hl-number: #1d5fc4; --hl-func: #151a19;
+}
+
+/* Dark: same idea at night. data-mode="dark" forces it; "auto" follows the system. */
+[data-mode="dark"][data-scheme="rust"],
+[data-mode="dark"]:not([data-scheme]) {
+  --paper: #161719; --paper-raised: #1f2023; --paper-sunken: #2a2b2f; --callout: #232220;
+  --line: #2e2f33; --line-strong: #3a3b3e;
+  --ink: #ebe9e5; --ink-body: #d6d4cf; --ink-muted: #a3a19c; --quote: #e2dfd9;
+  --prompt: #f08a5d; --link: #f08a5d; --label: #f08a5d;
+  --prompt-soft: #3a2219; --label-soft: #3a2219; --on-prompt: #161719;
+  --hl-keyword: #f08a5d; --hl-string: #9bd39f; --hl-number: #e8c27a; --hl-func: #ebe9e5;
+  color-scheme: dark;
+}
+[data-mode="dark"][data-scheme="ansi"] {
+  --paper: #121514; --paper-raised: #1a1e1c; --paper-sunken: #222826; --callout: #1c2220;
+  --line: #2a302e; --line-strong: #363d3a;
+  --ink: #e5ebe8; --ink-body: #d2d9d5; --ink-muted: #9ba4a0; --quote: #dfe6e2;
+  --prompt: #5ad48e; --link: #7eaaff; --label: #f27cc6;
+  --prompt-soft: #16301f; --label-soft: #3a1a2e; --on-prompt: #121514;
+  --hl-keyword: #f27cc6; --hl-string: #5ad48e; --hl-number: #7eaaff; --hl-func: #e5ebe8;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-mode="auto"][data-scheme="rust"] {
+    --paper: #161719; --paper-raised: #1f2023; --paper-sunken: #2a2b2f; --callout: #232220;
+    --line: #2e2f33; --line-strong: #3a3b3e;
+    --ink: #ebe9e5; --ink-body: #d6d4cf; --ink-muted: #a3a19c; --quote: #e2dfd9;
+    --prompt: #f08a5d; --link: #f08a5d; --label: #f08a5d;
+    --prompt-soft: #3a2219; --label-soft: #3a2219; --on-prompt: #161719;
+    --hl-keyword: #f08a5d; --hl-string: #9bd39f; --hl-number: #e8c27a; --hl-func: #ebe9e5;
+    color-scheme: dark;
+  }
+  [data-mode="auto"][data-scheme="ansi"] {
+    --paper: #121514; --paper-raised: #1a1e1c; --paper-sunken: #222826; --callout: #1c2220;
+    --line: #2a302e; --line-strong: #363d3a;
+    --ink: #e5ebe8; --ink-body: #d2d9d5; --ink-muted: #9ba4a0; --quote: #dfe6e2;
+    --prompt: #5ad48e; --link: #7eaaff; --label: #f27cc6;
+    --prompt-soft: #16301f; --label-soft: #3a1a2e; --on-prompt: #121514;
+    --hl-keyword: #f27cc6; --hl-string: #5ad48e; --hl-number: #7eaaff; --hl-func: #e5ebe8;
+    color-scheme: dark;
+  }
+}

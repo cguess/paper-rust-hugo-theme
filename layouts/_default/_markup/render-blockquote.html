@@ -1,0 +1,12 @@
+{{- if eq .Type "alert" -}}
+{{- $t := lower .AlertType -}}
+{{- $labels := dict "note" "# note" "tip" "$ tip" "important" "TL;DR(1)" "warning" "! heads up" "caution" "! heads up" -}}
+<aside class="tg-callout tg-callout-{{ $t }}">
+  <span class="tg-callout-label">{{ with .AlertTitle }}{{ . }}{{ else }}{{ index $labels $t | default (printf "# %s" $t) }}{{ end }}</span>
+  {{ .Text }}
+</aside>
+{{- else -}}
+<blockquote>
+  {{ .Text }}
+</blockquote>
+{{- end -}}

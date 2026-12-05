@@ -1,0 +1,22 @@
+{{- $p := site.Params.prompt | default dict -}}
+{{- $path := "~" -}}
+{{- if .IsHome }}{{ $path = "~" }}
+{{- else if eq .Kind "404" }}{{ $path = "~/404" }}
+{{- else if .IsPage }}{{ with .Section }}{{ $path = printf "~/%s" . }}{{ end }}
+{{- else if eq .Kind "term" }}{{ $path = printf "~/%s/%s" .Data.Plural (.Data.Term | urlize) }}
+{{- else if eq .Kind "taxonomy" }}{{ $path = printf "~/%s" .Data.Plural }}
+{{- else }}{{ $path = printf "~/%s" .Section }}{{ end -}}
+<header class="tg-header">
+  <div class="tg-wrap">
+    <a class="tg-wordmark" href="{{ "/" | relLangURL }}" aria-label="{{ site.Title }}, home">{{ $p.user | default "guess" }}<span class="tg-host">@{{ $p.host | default "tryandguess" }}</span>:{{ $path }}<span class="tg-ps">$</span><span class="tg-cursor" aria-hidden="true"></span></a>
+    {{- with site.Menus.main }}
+    <nav class="tg-nav" aria-label="Main">
+      {{- range . }}
+      {{- $u := .URL | relLangURL }}
+      {{- $current := or ($.IsMenuCurrent "main" .) (eq $u $.RelPermalink) (and (ne $u "/") (ne $u ($.Site.Home.RelPermalink)) (hasPrefix $.RelPermalink (strings.TrimSuffix ".html" $u))) }}
+      <a href="{{ .URL | relLangURL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </div>
+</header>

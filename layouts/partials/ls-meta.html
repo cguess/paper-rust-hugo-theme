@@ -1,0 +1,8 @@
+{{- /* An ls -l style line: perms, date, reading time, file name. */ -}}
+<div class="tg-meta">
+  <span>{{ if .Draft }}-rw-------{{ else }}-rw-r--r--{{ end }}</span>
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <span>{{ .ReadingTime }} min</span>
+  <span class="tg-file">{{ partial "filename.html" . }}</span>
+  {{- if .Draft }}<span class="tg-draft">draft</span>{{ end }}
+</div>
