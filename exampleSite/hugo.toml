@@ -34,3 +34,16 @@ theme = 'tryandguess'
 
 [taxonomies]
   tag = 'tags'
+
+[[menu.social]]
+  name = 'github'
+  url = 'https://github.com/cguess'
+  weight = 10
+[[menu.social]]
+  name = 'linkedin'
+  url = 'https://www.linkedin.com/in/christopherguess/'
+  weight = 20
+[[menu.social]]
+  name = 'keybase'
+  url = 'https://keybase.io/cguess'
+  weight = 30

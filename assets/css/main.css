@@ -151,6 +151,7 @@ a { color: inherit; }
 .tg-footer .tg-ps { color: var(--prompt); }
 .tg-footer a { color: var(--ink-muted); }
 .tg-footer a:hover { color: var(--link); }
+.tg-footer .tg-elsewhere { flex-basis: 100%; }
 
 /* 404 */
 .tg-404 { padding-block: 64px; font-family: var(--font-mono); font-size: 15px; color: var(--ink-muted); }

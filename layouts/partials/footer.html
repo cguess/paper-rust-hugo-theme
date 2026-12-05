@@ -1,5 +1,8 @@
 <footer class="tg-footer">
   <div class="tg-wrap">
+    {{- with site.Menus.social }}
+    <span class="tg-elsewhere"><span class="tg-ps">$</span> ls ~/elsewhere: {{ range $i, $e := . }}{{ if $i }} · {{ end }}<a href="{{ .URL }}" rel="me noopener">{{ .Name }}</a>{{ end }}</span>
+    {{- end }}
     <span><span class="tg-ps">$</span> echo "© {{ now.Year }} {{ site.Params.author | default site.Title }}"</span>
     <span>{{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">rss</a> · {{ end }}built with <a href="https://gohugo.io/">hugo</a></span>
   </div>
